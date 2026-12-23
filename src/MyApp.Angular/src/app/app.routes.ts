@@ -13,5 +13,20 @@ export const routes: Routes = [
     path: 'weather',
     loadComponent: () => import('./pages/weather/weather.component').then(m => m.WeatherComponent),
   },
+  {
+    path: 'notification',
+    loadComponent: () =>
+      import('./pages/notification/notification.component').then(m => m.NotificationComponent),
+  },
+  {
+    path: 'patterns/decorator',
+    loadComponent: () =>
+      import('./pages/decorator/decorator.component').then(m => m.DecoratorComponent),
+  },
+  {
+    path: 'patterns/factory',
+    loadComponent: () =>
+      import('./pages/factory/factory.component').then(m => m.FactoryComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

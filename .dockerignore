@@ -1,0 +1,16 @@
+.git
+.vs
+**/bin
+**/obj
+**/node_modules
+**/.angular
+**/dist
+**/coverage
+**/.env*
+**/secrets.json
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/*.tfstate*
+**/*.tfvars*
