@@ -1,0 +1,54 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.env.local
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+.secrets/
+.secrets.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+
+# Cloud and infrastructure credentials/state
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+.aws/
+.azure/
+.kube/
+
+# .NET build outputs
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Angular and Node dependencies/build outputs
+**/node_modules/
+**/.angular/
+**/dist/
+**/coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# IDE and operating-system files
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,82 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+  color: white;
+}
+
+.brand-row {
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.brand {
+  color: white;
+  font-size: 1.1rem;
+  text-decoration: none;
+  margin-right: 1rem;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1rem;
+}
+
+.nav a {
+  color: #d7d7d7;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  line-height: 3rem;
+  padding: 0 0.75rem;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.nav a.active,
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-row {
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 1.5rem;
+  background: #f7f7f7;
+  border-bottom: 1px solid #d6d5d5;
+}
+
+.content {
+  padding: 1.1rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .page {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
