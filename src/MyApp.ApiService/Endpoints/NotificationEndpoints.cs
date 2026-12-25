@@ -7,7 +7,7 @@ public static class NotificationEndpoints
 {
     public static IEndpointRouteBuilder MapNotificationEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.Map Get("/notify", async (
+        endpoints.MapGet("/notify", async (
             string? message,
             string? type,
             IServiceProvider serviceProvider,
