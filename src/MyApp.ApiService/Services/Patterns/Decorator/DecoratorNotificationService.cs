@@ -11,11 +11,11 @@ public sealed class DecoratorNotificationService : IDecoratedNotification
         _inner = inner;
     }
 
-    public async Task<string> NotifyAsync(string message, CancellationToken cancellationToken = default)
+    public Task<string> NotifyAsync(string message, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(message);
 
-        var innerResult = await _inner.NotifyAsync(message, cancellationToken);
-        return $"[Decorator] {innerResult}";
+        var innerResult = _inner.NotifyAsync(message).Result;
+        return Task.FromResult($"[Decorator] {innerResult}");
     }
 }

@@ -13,7 +13,7 @@ public sealed class NotificationFactory : INotificationFactory
 
     public INotificationServices Create(string type)
     {
-        var serviceKey = string.Equals(type, "Sms", StringComparison.OrdinalIgnoreCase)
+        var serviceKey = type == "SMS"
             ? "Sms"
             : "Email";
 
