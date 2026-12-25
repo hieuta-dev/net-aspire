@@ -1,18 +1,81 @@
+:root {
+  --app-page: #ffffff;
+  --app-tile: #f4f4f4;
+  --app-text: #212529;
+  --app-muted: #595959;
+  --app-lead: #161616;
+  --app-lead-text: #fafafa;
+  --app-link: #006bb7;
+  --app-sidebar: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+  --app-top-row: #f7f7f7;
+  --app-border: #d6d5d5;
+}
+
+[data-bs-theme='dark'] {
+  --app-page: #111111;
+  --app-tile: #1d1d1d;
+  --app-text: #ededed;
+  --app-muted: #a6a6a6;
+  --app-lead: #f2f2f2;
+  --app-lead-text: #161616;
+  --app-link: #6cb6ff;
+  --app-sidebar: #0a0a0a;
+  --app-top-row: #181818;
+  --app-border: #2e2e2e;
+  --bs-body-bg: var(--app-page);
+  --bs-body-color: var(--app-text);
+}
+
 html,
 body {
   margin: 0;
   min-height: 100%;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  color: #212529;
+  color: var(--app-text);
+  background-color: var(--app-page);
 }
 
 a,
 .btn-link {
-  color: #006bb7;
+  color: var(--app-link);
 }
 
 .btn-primary {
   color: #fff;
   background-color: #1b6ec2;
   border-color: #1861ac;
+}
+
+@media print {
+  :root,
+  [data-bs-theme='dark'] {
+    color-scheme: light;
+    --app-page: #ffffff;
+    --app-tile: #f4f4f4;
+    --app-text: #212529;
+    --app-muted: #595959;
+    --bs-body-bg: #ffffff;
+    --bs-body-color: #212529;
+    --bs-heading-color: #212529;
+  }
+
+  /* Outranks the dark background that index.html sets before first paint. */
+  html,
+  body {
+    background-color: #ffffff !important;
+  }
+
+  .sidebar,
+  .top-row,
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+  }
+
+  .cv-sheet h3 {
+    break-after: avoid;
+  }
 }

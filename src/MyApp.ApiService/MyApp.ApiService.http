@@ -4,3 +4,25 @@ GET {{ApiService_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+GET {{ApiService_HostAddress}}/api/jobs
+Accept: application/json
+
+###
+
+# Point the file path at a PDF of your own.
+POST {{ApiService_HostAddress}}/api/cv/generate
+Content-Type: multipart/form-data; boundary=cv
+
+--cv
+Content-Disposition: form-data; name="jobId"
+
+1
+--cv
+Content-Disposition: form-data; name="file"; filename="cv.pdf"
+Content-Type: application/pdf
+
+< ./cv.pdf
+--cv--
+
+###

@@ -47,6 +47,22 @@ All three build on `INotificationServices`, registered twice as keyed services (
 - `/patterns/factory` goes through `NotificationFactory`.
 - `/patterns/decorator` wraps the Email service in `DecoratorNotificationService`.
 
+### Jobs page
+
+`GET /api/jobs` returns a JSON array of `JobDescription` objects, newest first, from the singleton `InMemoryJobDescriptionService` (12 fictional jobs). `pages/jobs/` shows them in a read-only bento grid. Tile size comes from position and repeats every 12 (`jobs.component.css`, container queries), so any multiple of 12 leaves no gaps.
+
+### Generate CV page
+
+`pages/generate-cv/` takes a PDF (5 MB at most) and a job, posts them as `multipart/form-data` to `POST /api/cv/generate`, and shows the result in `app-cv-preview`, which prints through the `@media print` rules in `styles.css`. The specification is in `spec/generate-cv/`.
+
+`Endpoints/CvEndpoints.cs` validates the upload (400), looks up the job (404) and calls the registered `ICvGenerator` from `Services/Cv/`; a rejected document returns 422 and a failed generation 502. Errors are JSON strings. `spec/generate-cv/contract.md` has the exact shapes and messages.
+
+`Cv:Generator` is `Mock` (default, offline, does not read the PDF) or `Claude`, ignoring case. Claude mode sends the CV to Anthropic and needs `ANTHROPIC_API_KEY`, e.g. `Cv__Generator=Claude`. It has not yet been run against the real API.
+
+### Theme
+
+`ThemeService` sets `data-bs-theme` on `<html>` and saves the choice in `localStorage`; light is the default. `index.html` applies a saved dark theme before first paint. Colors are the `--app-*` variables in `styles.css`; use them instead of fixed colors.
+
 ### Endpoint specification
 
 | Endpoint | Query | Success body |
@@ -73,7 +89,7 @@ The repository (`hieuta-dev/net-aspire`) is public. The default branch is `maste
 
 ### API proxy
 
-The browser never calls the API directly, so there is no CORS setup. `proxy.conf.cjs` forwards a fixed list of paths to `API_SERVICE_URL`, falling back to the Aspire service variable and then `localhost:5499`. A new API path must be added to that list.
+The browser never calls the API directly, so there is no CORS setup. `proxy.conf.cjs` forwards a fixed list of paths to `API_SERVICE_URL`, falling back to the Aspire service variable and then `localhost:5499`. New endpoints go under `/api`, which is already in the list and cannot collide with a page route. A path outside `/api` must be added to the list.
 
 ## Known gaps
 
