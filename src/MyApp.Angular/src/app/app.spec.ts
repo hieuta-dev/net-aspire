@@ -23,4 +23,18 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand')?.textContent).toContain('MyApp');
   });
+
+  it('should link to the jobs page', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('a[href="/jobs"]')?.textContent).toContain('Jobs');
+  });
+
+  it('should link to the generate CV page', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('a[href="/generate-cv"]')?.textContent).toContain('Generate CV');
+  });
 });

@@ -7,7 +7,7 @@ console.log(`[angular proxy] API_SERVICE_URL=${target}`);
 
 module.exports = [
   {
-    context: ['/weatherforecast', '/notify', '/patterns/decorator', '/patterns/factory'],
+    context: ['/api', '/weatherforecast', '/notify', '/patterns/decorator', '/patterns/factory'],
     target,
     secure: false,
     changeOrigin: true,

@@ -5,6 +5,8 @@
     </div>
     <nav class="nav">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/jobs" routerLinkActive="active">Jobs</a>
+      <a routerLink="/generate-cv" routerLinkActive="active">Generate CV</a>
       <a routerLink="/counter" routerLinkActive="active">Counter</a>
       <a routerLink="/weather" routerLinkActive="active">Weather</a>
       <a routerLink="/notification" routerLinkActive="active">Notification</a>
@@ -14,6 +16,9 @@
   </aside>
   <main>
     <div class="top-row">
+      <button type="button" class="theme-toggle" (click)="theme.toggle()">
+        {{ theme.theme() === 'dark' ? 'Light mode' : 'Dark mode' }}
+      </button>
       <a href="https://learn.microsoft.com/aspnet/core/" target="_blank" rel="noopener noreferrer">About</a>
     </div>
     <article class="content">
