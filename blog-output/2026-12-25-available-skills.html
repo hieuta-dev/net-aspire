@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Available skills</title>
+<style>
+body { background: #0a0f0a; color: #b6f5b6; font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.6; margin: 0; }
+main { max-width: 80ch; margin: 0 auto; padding: 2rem 1rem; }
+h1, h2, a { color: #ffb000; }
+h1 { margin: 0; font-size: 1rem; }
+h2 { font-size: 1.1rem; margin-top: 2.5rem; }
+pre { overflow-x: auto; line-height: 1.25; }
+code { color: #ffb000; overflow-wrap: anywhere; }
+ul { list-style: "- "; padding-left: 2ch; }
+li { margin: .35rem 0; }
+footer { margin-top: 3rem; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><pre role="img" aria-label="ASCII art title: SKILLS">
+ ____  _  _____ _     _     ____
+/ ___|| |/ /_ _| |   | |   / ___|
+\___ \| ' / | || |   | |   \___ \
+ ___) | . \ | || |___| |___ ___) |
+|____/|_|\_\___|_____|_____|____/
+</pre></h1>
+<p>[ DATE: 2026-12-25 ] [ TOPIC: Skills available in this session ]</p>
+</header>
+
+<pre aria-label="Summary box">
++------------------------------------------------------------+
+| TL;DR                                                      |
+| Type /name to run a skill, or describe the task and Claude |
+| picks one. Only you can start /ship and /steward.          |
++------------------------------------------------------------+
+</pre>
+
+<h2>== CODE AND GIT ==</h2>
+<ul>
+<li><code>code-review</code>: find bugs in a diff, branch or PR</li>
+<li><code>simplify</code>: clean up changed code and apply the fixes</li>
+<li><code>security-review</code>: security review of pending changes</li>
+<li><code>run</code>: launch this project's app and check a change</li>
+<li><code>init</code>: create a CLAUDE.md</li>
+<li><code>ship</code>: commit, push, open a PR and watch it (you must type it)</li>
+<li><code>steward</code>: watch an open PR, handle conflicts and CI failures (you must type it)</li>
+<li><code>eval-builder</code>: test and tune code review on this repo's past</li>
+<li><code>claude-approvals</code>: work on a Claude Approvals policy</li>
+<li><code>git-pushing</code>: no useful description; the name suggests pushing to git</li>
+</ul>
+
+<h2>== CLAUDE CODE SETUP AND AUTOMATION ==</h2>
+<ul>
+<li><code>update-config</code>: settings, permissions, hooks, environment variables</li>
+<li><code>keybindings-help</code>: change keyboard shortcuts</li>
+<li><code>fewer-permission-prompts</code>: build an allowlist from past use</li>
+<li><code>plugin-authoring</code>: make mods such as themes, panels and hooks</li>
+<li><code>loop</code>: repeat a prompt on an interval</li>
+<li><code>schedule</code>: manage scheduled cloud agents</li>
+<li><code>infinite</code>: an "infinite agentic loop" command; no further description</li>
+</ul>
+
+<h2>== BUILDING WITH CLAUDE ==</h2>
+<ul>
+<li><code>claude-api</code>: Claude API and SDK reference</li>
+<li><code>example-skills:mcp-builder</code>: build MCP servers</li>
+<li><code>skill-creator</code>: create and improve skills; also available as <code>example-skills:skill-creator</code> and <code>anthropic-skills:skill-creator</code></li>
+</ul>
+
+<h2>== DOCUMENTS AND RESEARCH ==</h2>
+<ul>
+<li><code>anthropic-skills:docs</code>: shareable, editable docs</li>
+<li><code>anthropic-skills:docx</code>: Word files</li>
+<li><code>anthropic-skills:pdf</code>: PDF files</li>
+<li><code>anthropic-skills:pptx</code>: PowerPoint files</li>
+<li><code>anthropic-skills:xlsx</code>: spreadsheets</li>
+<li><code>anthropic-skills:google-workspace</code>: Google Docs, Sheets and Slides</li>
+<li><code>anthropic-skills:deep-research</code>: multi-source research reports</li>
+<li><code>example-skills:doc-coauthoring</code>: write a document together, step by step</li>
+<li><code>example-skills:internal-comms</code>: status reports, updates, newsletters</li>
+</ul>
+
+<h2>== DESIGN AND VISUALS ==</h2>
+<ul>
+<li><code>dataviz</code>: charts and dashboards</li>
+<li><code>example-skills:frontend-design</code>: distinctive UI design</li>
+<li><code>example-skills:web-artifacts-builder</code>: complex React artifacts</li>
+<li><code>example-skills:theme-factory</code>: themes for slides, docs and pages</li>
+<li><code>example-skills:brand-guidelines</code>: Anthropic colors and type</li>
+<li><code>example-skills:canvas-design</code>: posters and static art</li>
+<li><code>example-skills:algorithmic-art</code>: generative art with p5.js</li>
+<li><code>example-skills:slack-gif-creator</code>: animated GIFs for Slack</li>
+</ul>
+
+<h2>== BROWSER AND DESKTOP CONTROL ==</h2>
+<ul>
+<li><code>example-skills:webapp-testing</code>: test local web apps with Playwright</li>
+<li><code>claude-in-chrome</code>, <code>anthropic-skills:chrome-browser</code>: control your Chrome</li>
+<li><code>anthropic-skills:built-in-browser</code>: the Claude desktop app's browser</li>
+<li><code>computer-use</code>, <code>anthropic-skills:computer-use</code>: control native desktop apps</li>
+</ul>
+
+<h2>== PERSONAL ==</h2>
+<ul>
+<li><code>anthropic-skills:morning</code>: morning brief</li>
+<li><code>anthropic-skills:import-memory</code>: import memory from another assistant</li>
+<li><code>anthropic-skills:iphone-widget-builder</code>: iPhone and iPad widgets</li>
+<li><code>anthropic-skills:android-widget-builder</code>: Android widgets</li>
+</ul>
+
+<h2>== AWS ==</h2>
+<ul>
+<li><strong>Start and deploy:</strong> <code>signing-in-to-aws</code>, <code>launch-with-aws</code>, <code>aws-blocks</code>, <code>aws-cdk</code>, <code>aws-cloudformation</code>, <code>aws-deployment</code></li>
+<li><strong>Compute:</strong> <code>aws-compute</code>, <code>aws-containers</code>, <code>aws-serverless</code></li>
+<li><strong>Data and messaging:</strong> <code>aws-database</code>, <code>aws-storage</code>, <code>aws-messaging-and-streaming</code></li>
+<li><strong>Network, identity, security:</strong> <code>aws-networking</code>, <code>aws-iam</code>, <code>aws-auth</code>, <code>aws-security</code></li>
+<li><strong>AI:</strong> <code>amazon-bedrock</code>, <code>aws-ai-ml</code></li>
+<li><strong>Operate and review:</strong> <code>aws-observability</code>, <code>aws-investigation</code>, <code>aws-billing-and-cost-management</code>, <code>aws-well-architected-review</code></li>
+<li><strong>SDKs:</strong> <code>aws-sdk-js-v3-usage</code>, <code>aws-sdk-python-usage</code>, <code>aws-sdk-swift-usage</code></li>
+</ul>
+
+<footer>-- END OF FILE --</footer>
+</main>
+</body>
+</html>

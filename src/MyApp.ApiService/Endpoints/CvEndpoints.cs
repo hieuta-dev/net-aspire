@@ -52,6 +52,8 @@ public static class CvEndpoints
                 return Results.NotFound("Job not found.");
             }
 
+            var logger = loggerFactory.CreateLogger(typeof(CvEndpoints));
+
             try
             {
                 var cv = await cvGenerator.GenerateAsync(pdf, job, cancellationToken);
@@ -63,7 +65,7 @@ public static class CvEndpoints
             }
             catch (CvGenerationException ex)
             {
-                loggerFactory.CreateLogger(typeof(CvEndpoints)).LogError(ex, "CV generation failed for job {JobId}.", job.Id);
+                logger.LogError(ex, "CV generation failed for job {JobId}.", job.Id);
                 return Results.Json("Unable to generate the CV right now.", statusCode: StatusCodes.Status502BadGateway);
             }
         })

@@ -22,7 +22,8 @@
 .sheet,
 .gaps {
   padding: 1.25rem;
-  border-radius: 20px;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
   background: var(--app-tile);
 }
 
@@ -96,6 +97,7 @@ ul {
   .sheet {
     display: block;
     padding: 0;
+    border: 0;
     background: none;
   }
 

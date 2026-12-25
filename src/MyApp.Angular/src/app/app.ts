@@ -1,13 +1,12 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ThemeService } from './theme.service';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { TaskbarComponent } from './layout/taskbar.component';
+import { TopActionsComponent } from './layout/top-actions.component';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, TaskbarComponent, TopActionsComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly theme = inject(ThemeService);
-}
+export class App {}

@@ -1,40 +1,69 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
+  const root = document.documentElement;
+
   beforeEach(async () => {
+    root.removeAttribute('data-bs-theme');
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
-    })
-      .compileComponents();
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  afterAll(() => {
+    root.removeAttribute('data-bs-theme');
+    localStorage.clear();
   });
 
-  it('should render the app navigation', async () => {
+  async function render(): Promise<HTMLElement> {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.brand')?.textContent).toContain('MyApp');
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('should render the brand', async () => {
+    const compiled = await render();
+    const brand = compiled.querySelector('.brand');
+    expect(brand?.textContent).toContain('MyApp');
+    expect(brand?.getAttribute('href')).toBe('/jobs');
   });
 
-  it('should link to the jobs page', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('a[href="/jobs"]')?.textContent).toContain('Jobs');
+  it('should have only the Jobs and Generate CV links in the navigation', async () => {
+    const compiled = await render();
+    const links = [...compiled.querySelectorAll('nav a')].map(a => [
+      a.textContent?.trim(),
+      a.getAttribute('href'),
+    ]);
+    expect(links).toEqual([
+      ['Jobs', '/jobs'],
+      ['Generate CV', '/generate-cv'],
+    ]);
   });
 
-  it('should link to the generate CV page', async () => {
+  it('should show the theme button and About link', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('a[href="/generate-cv"]')?.textContent).toContain('Generate CV');
+    const actions = (fixture.nativeElement as HTMLElement).querySelector('app-top-actions')!;
+    const button = actions.querySelector('button')!;
+    expect(actions.querySelector('a')?.textContent).toContain('About');
+    expect(button.textContent).toContain('Dark mode');
+
+    button.click();
+    await fixture.whenStable();
+    expect(root.getAttribute('data-bs-theme')).toBe('dark');
+    expect(button.textContent).toContain('Light mode');
+  });
+
+  it.each(['/', '/counter', '/patterns/factory'])('should redirect %s to the jobs page', async url => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl(url);
+    expect(router.url).toBe('/jobs');
   });
 });

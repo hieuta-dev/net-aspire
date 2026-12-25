@@ -3,6 +3,7 @@ header {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .count,
@@ -30,7 +31,8 @@ article {
   gap: 0.5rem;
   height: 100%;
   padding: 1.25rem;
-  border-radius: 20px;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
   background: var(--app-tile);
   overflow-wrap: anywhere;
 }
@@ -83,12 +85,13 @@ footer {
 
 .grid > li:first-child article {
   background: var(--app-lead);
+  border-color: var(--app-lead);
   color: var(--app-lead-text);
 }
 
 .grid > li:first-child .muted {
   color: inherit;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 /* Tile size comes from position and repeats every 12. */

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo brand check</title>
+<style>
+body { margin: 0; padding: 2rem 1rem; background: #0a0f0a; color: #b6f5b6; font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.6; }
+main { max-width: 80ch; margin: 0 auto; overflow-wrap: break-word; }
+h1, h2 { color: #ffb000; font-size: 1rem; }
+h1 pre { margin: 0; }
+h2 { margin-top: 2rem; }
+pre { overflow-x: auto; line-height: 1.25; }
+</style>
+</head>
+<body>
+<main>
+<h1><pre role="img" aria-label="LOGO in ASCII art">
+ _     ___   ____  ___
+| |   / _ \ / ___|/ _ \
+| |  | | | | |  _| | | |
+| |__| |_| | |_| | |_| |
+|_____\___/ \____|\___/
+</pre></h1>
+<p>[ DATE: 2026-12-25 ] [ TOPIC: Logo brand check ]</p>
+<pre>
++==============================================================+
+| TL;DR: The dot was already on brand. The font, the dark-mode |
+| text color and the favicon were not. All three are fixed.    |
++==============================================================+
+</pre>
+
+<h2>== WHAT CHANGED ==</h2>
+<ul>
+<li><strong>Font:</strong> the serif font is now <code>Poppins</code>, with <code>Arial</code> as the fallback, in weight 600. The weight is my choice; the guideline sets none.</li>
+<li><strong>Dark-mode text:</strong> <code>#f0eee6</code> is now <code>#faf9f5</code>.</li>
+<li><strong>Favicon:</strong> the default Angular logo is now the orange dot, in 16, 32 and 48 px.</li>
+</ul>
+
+<h2>== ALREADY CORRECT ==</h2>
+<ul>
+<li>Dot: <code>#d97757</code>, the primary accent.</li>
+<li>Light-mode text: <code>#141413</code> on <code>#faf9f5</code>.</li>
+</ul>
+
+<h2>== GOOD TO KNOW ==</h2>
+<ul>
+<li>Poppins is not bundled with the app. Visitors who do not have it installed see Arial.</li>
+<li>The guideline used here covers colors and fonts only. It has no rules for logo shape or spacing.</li>
+<li>The mark is still MyApp's own. It does not copy Anthropic's logo.</li>
+<li>Page headings and body text still use other fonts than the guideline's Poppins and Lora. They were outside this request.</li>
+</ul>
+
+<h2>== FILES ==</h2>
+<ul>
+<li><code>src/MyApp.Angular/src/app/layout/taskbar.component.ts</code></li>
+<li><code>src/MyApp.Angular/public/favicon.ico</code></li>
+</ul>
+<p>-- END OF FILE --</p>
+</main>
+</body>
+</html>

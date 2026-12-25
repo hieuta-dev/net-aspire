@@ -25,7 +25,7 @@ The Jobs page (`SPEC.md`) lists job descriptions. This feature lets a user uploa
 
 ## Style
 
-Keep it uniform with the Jobs page: standalone component, signals, `--app-*` colors from `styles.css`, flat tiles with 20px corners and 1rem gap, no borders or shadows, container queries, light and dark, component CSS under 4 kB. Form controls use Bootstrap classes, as in `pages/notification`.
+Keep it uniform with the Jobs page: standalone component, signals, `--app-*` colors from `styles.css`, flat tiles with 20px corners and 1rem gap, no borders or shadows, container queries, light and dark, component CSS under 4 kB. Form controls use Bootstrap classes.
 
 ## Tasks
 

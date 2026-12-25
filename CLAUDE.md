@@ -9,9 +9,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 dotnet build src/MyApp.sln
 dotnet build src/MyApp.ApiService                              # API only; needs no Aspire CLI
-dotnet run --project src/MyApp.AppHost                         # whole app plus Aspire dashboard
-dotnet run --project src/MyApp.ApiService --launch-profile http # API alone on http://localhost:5499
+dotnet run --project src/MyApp.AppHost                         # whole app plus Aspire dashboard; needs Docker
+dotnet run --project src/MyApp.ApiService --launch-profile http # API alone on http://localhost:5499; needs ConnectionStrings__jobsdb
+dotnet test src/MyApp.ApiService.Tests                         # needs Docker (Testcontainers starts PostgreSQL)
+# new migration, from src/MyApp.ApiService (needs a connection string but does not connect):
+ConnectionStrings__jobsdb="Host=localhost;Database=jobsdb" \
+  dotnet ef migrations add <Name> --output-dir Services/Jobs/Data/Migrations
 ```
+
+**No Docker?** Set `Jobs:Storage=Memory` (`Jobs__Storage=Memory`) to keep the jobs in the API process with the EF Core in-memory provider: no PostgreSQL, no connection string, data lost on exit. Use `dotnet run --project src/MyApp.AppHost -- --Jobs:Storage=Memory` (the AppHost then starts no database) or `Jobs__Storage=Memory dotnet run --project src/MyApp.ApiService --launch-profile http`. New jobs get ids from 13, not 101. Default is `Postgres`; any other value stops the API at startup. The .NET tests in `MemoryStorageTests` need no Docker; the others do.
+
+The AppHost runs two backing services in Docker by default: PostgreSQL (`postgres`, database `jobsdb`, with a data volume) and Redis (`redis`). Each can instead use an existing instance: set `ConnectionStrings__jobsdb` and/or `ConnectionStrings__redis` for the AppHost (environment variable, or `dotnet user-secrets set ConnectionStrings:jobsdb "<value>" --project src/MyApp.AppHost` for strings with a password). The AppHost then starts no container for that service and passes the string to `apiservice`; the two are independent. An existing PostgreSQL must let the user create tables, because the API migrates at startup. `Jobs:Storage=Memory` wins for PostgreSQL and also skips the Redis container unless `ConnectionStrings__redis` is set. The API has no Redis client yet: it only receives the string.
+
+Aspire generates the PostgreSQL container password for the `postgres` container. Aspire generates the password and keeps it in the AppHost user secrets; if those are lost, the old volume rejects the new password and must be deleted. The API alone, and the backend container, need `ConnectionStrings__jobsdb` set to a PostgreSQL connection string. Never commit one with a password.
 
 Building the AppHost needs the Aspire CLI bundle. Without an installed CLI the build tries to set it up itself, which can time out after 120 s (error `ASPIRE009`). That is an environment problem, not a code error.
 
@@ -24,7 +34,7 @@ npm test -- --watch=false                  # Vitest, through `ng test`
 npm test -- --watch=false --include src/app/app.spec.ts --filter "navigation"  # single test
 ```
 
-There are no .NET test projects and no lint script. Prettier settings are in `.prettierrc`.
+`src/MyApp.ApiService.Tests` (xUnit) is the only .NET test project. It runs against a real PostgreSQL container, not the EF Core in-memory provider. There is no lint script. Prettier settings are in `.prettierrc`.
 
 Docker images are built with the repo root as context, e.g. `docker build -f infra/docker/Backend.Dockerfile .`.
 
@@ -32,14 +42,14 @@ Docker images are built with the repo root as context, e.g. `docker build -f inf
 
 A .NET Aspire solution used to demonstrate DI-based design patterns, with an Angular UI.
 
-- `src/MyApp.AppHost/AppHost.cs` is the composition root. It registers `apiservice` (health check on `/health`) and `angularfrontend` (`npm start`), and passes the API's URL to the frontend as `API_SERVICE_URL`.
+- `src/MyApp.AppHost/AppHost.cs` is the composition root. It registers `redis`, `postgres` (data volume) with the database `jobsdb`, `apiservice` (health check on `/health`, waits for `jobsdb`) and `angularfrontend` (`npm start`), and passes the API's URL to the frontend as `API_SERVICE_URL`.
 - `src/MyApp.ServiceDefaults` adds OpenTelemetry, health checks, service discovery and HTTP resilience. `/health` and `/alive` are mapped only in Development.
 - `src/MyApp.ApiService` is a minimal API. `Program.cs` holds the DI registrations and `Endpoints/` holds one `Map...Endpoints` extension per area.
 - `src/MyApp.Angular` is an independent app of standalone, lazy-loaded page components using signals and relative API URLs. It has no .NET project reference and is not in the solution.
 
 ### The pattern demos
 
-Each demo is a slice across both apps: a service under `Services/`, a registration in `Program.cs`, a GET endpoint returning a string, a page in `src/app/pages/`, a route in `app.routes.ts`, a nav link in `app.html`, and a proxy entry.
+The demos are API-only: a service under `Services/`, a registration in `Program.cs` and a GET endpoint returning a string. They have no Angular page and no proxy entry; call the API directly.
 
 All three build on `INotificationServices`, registered twice as keyed services (`"Email"`, `"Sms"`):
 
@@ -47,15 +57,28 @@ All three build on `INotificationServices`, registered twice as keyed services (
 - `/patterns/factory` goes through `NotificationFactory`.
 - `/patterns/decorator` wraps the Email service in `DecoratorNotificationService`.
 
+### Layout and routes
+
+`app.html` is a horizontal top bar (`.top-bar`, hidden in print by `styles.css`) above the page. The bar holds two components from `src/app/layout/`: `app-taskbar` (brand, Jobs, Generate CV) and `app-top-actions` (theme button, About link). The only pages are `/jobs` and `/generate-cv`; `/` and unknown URLs redirect to `/jobs`. A new page needs a route in `app.routes.ts` and a link in `taskbar.component.ts`.
+
 ### Jobs page
 
-`GET /api/jobs` returns a JSON array of `JobDescription` objects, newest first, from the singleton `InMemoryJobDescriptionService` (12 fictional jobs). `pages/jobs/` shows them in a read-only bento grid. Tile size comes from position and repeats every 12 (`jobs.component.css`, container queries), so any multiple of 12 leaves no gaps.
+`GET /api/jobs` returns a JSON array of `JobDescription` objects, newest first (then higher id first), read from the PostgreSQL table `job_descriptions` (resource `jobsdb`). At startup the module applies EF Core migrations (`EnsureCreated` in `Memory` mode) and, if the table is empty, seeds 12 fictional jobs (ids 1 to 12; new rows start at id 101). An optional `search` query filters by title. `pages/jobs/` shows them in a read-only bento grid. `IJobDescriptionStore.AddAsync` saves a new job, but nothing calls it yet and there is no endpoint. Tile size comes from position and repeats every 12 (`jobs.component.css`, container queries), so any multiple of 12 leaves no gaps.
+
+The module is `Services/Jobs/`, with all EF Core code in `Data/`. Rules (`specs/job-storage/`):
+
+- Code outside the module uses only `IJobDescriptionService`, `IJobDescriptionStore`, their records and `JobsModule`. Never `JobsDbContext` or `JobEntity`; only the test project may.
+- `Program.cs` has two job lines: `builder.AddJobs()` and `await app.InitializeJobsAsync()` (after `Build()`, so `dotnet ef` does not run it).
+- `JobEntity` is the table shape, `JobDescription` the API shape; only `JobEntity` maps between them.
+- The services are scoped. Do not inject them into a singleton.
+- Seed data lives in `JobSeedData`, not in a migration.
+- If the database is unreachable, `GET /api/jobs` returns 500 after the retries, which can take a few minutes. The Jobs page then shows "Unable to load jobs."
 
 ### Generate CV page
 
-`pages/generate-cv/` takes a PDF (5 MB at most) and a job, posts them as `multipart/form-data` to `POST /api/cv/generate`, and shows the result in `app-cv-preview`, which prints through the `@media print` rules in `styles.css`. The specification is in `spec/generate-cv/`.
+`pages/generate-cv/` takes a PDF (5 MB at most) and a job, posts them as `multipart/form-data` to `POST /api/cv/generate`, and shows the result in `app-cv-preview`, which prints through the `@media print` rules in `styles.css`. The specification is in `specs/generate-cv/`.
 
-`Endpoints/CvEndpoints.cs` validates the upload (400), looks up the job (404) and calls the registered `ICvGenerator` from `Services/Cv/`; a rejected document returns 422 and a failed generation 502. Errors are JSON strings. `spec/generate-cv/contract.md` has the exact shapes and messages.
+`Endpoints/CvEndpoints.cs` validates the upload (400), looks up the job (404) and calls the registered `ICvGenerator` from `Services/Cv/`; a rejected document returns 422 and a failed generation 502. Errors are JSON strings. `specs/generate-cv/contract.md` has the exact shapes and messages.
 
 `Cv:Generator` is `Mock` (default, offline, does not read the PDF) or `Claude`, ignoring case. Claude mode sends the CV to Anthropic and needs `ANTHROPIC_API_KEY`, e.g. `Cv__Generator=Claude`. It has not yet been run against the real API.
 
@@ -95,20 +118,18 @@ The browser never calls the API directly, so there is no CORS setup. `proxy.conf
 
 Bugs merged in PR #2, where the code departs from the specification above:
 
-- `NotificationFactory` matches only the exact string `SMS`, so the Factory page (which sends `Sms`) gets Email.
+- `NotificationFactory` matches only the exact string `SMS`, so `/patterns/factory?type=Sms` gets Email.
 - `DecoratorNotificationService` blocks on `.Result` and does not pass on the `CancellationToken`.
 
 Other gaps:
 
-- The Notification, Decorator and Factory pages read responses with `responseType: 'text'`, so results show with surrounding quotes.
-- The Weather page and `MyApp.ApiService.http` call `GET /weatherforecast`, but the API does not map it.
-- `/patterns/decorator` and `/patterns/factory` are both Angular routes and proxied API paths. Opening or refreshing those URLs reaches the API (400, no `message`) instead of the page.
+- `MyApp.ApiService.http` calls `GET /weatherforecast`, but the API does not map it.
 - `Frontend.Dockerfile` runs `ng serve` without `--proxy-config`, so API calls do not work in that container.
 - `artifacts/backend-publish/` is committed build output. Do not edit it.
 
 ## Copilot instructions
 
-`.github/copilot-instructions.md` was written for a Blazor-to-Angular migration and is partly out of date: it refers to `src/MyApp.Web` (which does not exist) and to a Redis resource (the AppHost references the package but registers no Redis). Check claims there against the code. Its rules that still apply:
+`.github/copilot-instructions.md` was written for a Blazor-to-Angular migration and is partly out of date: it refers to `src/MyApp.Web` (which does not exist), and its Redis note is out of date because the AppHost now registers `redis`. Check claims there against the code. Its rules that still apply:
 
 - Keep the API resource named `apiservice`, and keep `MapDefaultEndpoints()`, health checks, service discovery and telemetry.
 - Keep endpoint contracts unchanged unless the task requires a change.

@@ -1,38 +1,57 @@
 :root {
-  --app-page: #ffffff;
-  --app-tile: #f4f4f4;
-  --app-text: #212529;
-  --app-muted: #595959;
-  --app-lead: #161616;
-  --app-lead-text: #fafafa;
-  --app-link: #006bb7;
-  --app-sidebar: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
-  --app-top-row: #f7f7f7;
-  --app-border: #d6d5d5;
+  --app-page: #faf9f5;
+  --app-tile: #f0eee6;
+  --app-surface: #ffffff;
+  --app-text: #141413;
+  --app-muted: #5e5d59;
+  --app-accent: #d97757;
+  --app-accent-hover: #c96646;
+  --app-on-accent: #141413;
+  --app-lead: var(--app-accent);
+  --app-lead-text: var(--app-on-accent);
+  --app-link: #9c4527;
+  --app-top-bar: #faf9f5;
+  --app-top-bar-active: #e8e6dc;
+  --app-border: #dedcd1;
+  --app-serif: 'Tiempos Text', ui-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --app-sans: 'Styrene B', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-bg: var(--app-page);
+  --bs-body-color: var(--app-text);
+  --bs-body-font-family: var(--app-sans);
+  --bs-border-color: var(--app-border);
 }
 
 [data-bs-theme='dark'] {
-  --app-page: #111111;
-  --app-tile: #1d1d1d;
-  --app-text: #ededed;
-  --app-muted: #a6a6a6;
-  --app-lead: #f2f2f2;
-  --app-lead-text: #161616;
-  --app-link: #6cb6ff;
-  --app-sidebar: #0a0a0a;
-  --app-top-row: #181818;
-  --app-border: #2e2e2e;
+  --app-page: #141413;
+  --app-tile: #1f1e1d;
+  --app-surface: #262624;
+  --app-text: #f0eee6;
+  --app-muted: #b0aea5;
+  --app-link: #e8967a;
+  --app-top-bar: #141413;
+  --app-top-bar-active: #30302e;
+  --app-border: #3d3d3a;
   --bs-body-bg: var(--app-page);
   --bs-body-color: var(--app-text);
+  --bs-border-color: var(--app-border);
 }
 
 html,
 body {
   margin: 0;
   min-height: 100%;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--app-sans);
   color: var(--app-text);
   background-color: var(--app-page);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--app-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 a,
@@ -41,9 +60,37 @@ a,
 }
 
 .btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+  --bs-btn-color: var(--app-on-accent);
+  --bs-btn-bg: var(--app-accent);
+  --bs-btn-border-color: var(--app-accent);
+  --bs-btn-hover-color: var(--app-on-accent);
+  --bs-btn-hover-bg: var(--app-accent-hover);
+  --bs-btn-hover-border-color: var(--app-accent-hover);
+  --bs-btn-active-color: var(--app-on-accent);
+  --bs-btn-active-bg: var(--app-accent-hover);
+  --bs-btn-active-border-color: var(--app-accent-hover);
+  --bs-btn-disabled-color: var(--app-on-accent);
+  --bs-btn-disabled-bg: var(--app-accent);
+  --bs-btn-disabled-border-color: var(--app-accent);
+  --bs-btn-border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  background-color: var(--app-surface);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--app-accent);
+  background-color: var(--app-surface);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--app-accent) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 2px;
 }
 
 @media print {
@@ -51,12 +98,12 @@ a,
   [data-bs-theme='dark'] {
     color-scheme: light;
     --app-page: #ffffff;
-    --app-tile: #f4f4f4;
-    --app-text: #212529;
-    --app-muted: #595959;
+    --app-tile: #f0eee6;
+    --app-text: #141413;
+    --app-muted: #5e5d59;
     --bs-body-bg: #ffffff;
-    --bs-body-color: #212529;
-    --bs-heading-color: #212529;
+    --bs-body-color: #141413;
+    --bs-heading-color: #141413;
   }
 
   /* Outranks the dark background that index.html sets before first paint. */
@@ -65,8 +112,7 @@ a,
     background-color: #ffffff !important;
   }
 
-  .sidebar,
-  .top-row,
+  .top-bar,
   .no-print {
     display: none !important;
   }

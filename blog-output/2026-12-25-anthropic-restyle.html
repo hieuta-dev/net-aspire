@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic-style restyle</title>
+<style>
+  body { background:#0a0f0a; color:#b6f5b6; font-family:"Courier New",Courier,monospace; line-height:1.6; margin:0; padding:1rem; }
+  main { max-width:80ch; margin:0 auto; overflow-wrap:break-word; }
+  h1, h2, a { color:#ffb000; }
+  h1 { font-size:1.2rem; }
+  h2 { font-size:1.05rem; margin-top:2rem; border-bottom:1px dashed #b6f5b6; }
+  pre { overflow-x:auto; line-height:1.25; font-family:inherit; margin:0; }
+  pre.title, pre.edge { color:#ffb000; }
+  code { color:#e0ffe0; }
+  .box { border-left:1px dashed #b6f5b6; border-right:1px dashed #b6f5b6; padding:0 1rem; }
+  .rule { overflow:hidden; white-space:nowrap; }
+  footer { margin-top:2rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<pre class="title" aria-label="ASCII art title reading RESTYLE">
+ ___ ___ ___ _______   ___    ___
+| _ \ __/ __|_   _\ \ / / |  | __|
+|   / _|\__ \ | |  \ V /| |__| _|
+|_|_\___|___/ |_|   |_| |____|___|
+</pre>
+<h1>The web app, restyled in an Anthropic-like look</h1>
+<p>[ DATE: 2026-12-25 ] [ TOPIC: Angular UI theme ]</p>
+</header>
+
+<div class="rule" aria-hidden="true">+------------------------------------------------------------------------------+</div>
+<div class="box">
+<p><strong>TL;DR:</strong> Warm ivory pages, near-black text, a clay accent and serif headings, in both light and dark. Only the looks changed. Build and all 26 Angular tests pass.</p>
+</div>
+<div class="rule" aria-hidden="true">+------------------------------------------------------------------------------+</div>
+
+<h2>== WHAT CHANGED ==</h2>
+<ul>
+  <li><strong>Colors:</strong> ivory <code>#faf9f5</code>, slate <code>#141413</code> and clay <code>#d97757</code>, set as <code>--app-*</code> variables in <code>styles.css</code>.</li>
+  <li><strong>Type:</strong> serif headings and a system sans body.</li>
+  <li><strong>Controls:</strong> clay buttons, rounded inputs, a visible focus ring.</li>
+  <li><strong>Top bar:</strong> serif brand name with a small clay dot.</li>
+  <li><strong>Jobs:</strong> bordered tiles, a clay lead tile, and a gap under the search box.</li>
+  <li><strong>CV preview:</strong> matching borders and corners.</li>
+  <li><strong>First paint:</strong> the dark background in <code>index.html</code> matches the new one.</li>
+</ul>
+
+<h2>== HOW THE THEME FLOWS ==</h2>
+<pre aria-label="Diagram: color and font variables in styles.css feed Bootstrap controls, the top bar, the job tiles and the CV preview.">
+      styles.css  (--app-* colors and fonts)
+                        |
+    +-----------+-------+-------+-------------+
+    |           |               |             |
+ Bootstrap   Top bar        Job tiles     CV preview
+ controls
+</pre>
+
+<h2>== CHECKED ==</h2>
+<ul>
+  <li>Production build and 26 tests pass.</li>
+  <li>Screenshots of Jobs and Generate CV in light and dark, using in-memory job storage. The gap under the search box was added after the screenshots.</li>
+</ul>
+
+<h2>== NOT CHECKED ==</h2>
+<ul>
+  <li>The CV preview with a generated result, and the print view.</li>
+  <li>Narrow screens.</li>
+</ul>
+
+<h2>== GOOD TO KNOW ==</h2>
+<ul>
+  <li>This is an imitation of the style. It uses no Anthropic logo, name or bundled fonts.</li>
+  <li>The font stacks name <code>Tiempos Text</code> and <code>Styrene B</code> first. They are used only if installed; otherwise a system serif and sans apply, so the look varies a little by machine.</li>
+  <li>Nothing is committed. The edits sit on top of your existing uncommitted work.</li>
+</ul>
+
+<footer>-- END OF FILE --</footer>
+</main>
+</body>
+</html>

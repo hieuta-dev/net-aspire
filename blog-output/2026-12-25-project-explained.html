@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>net-aspire explained</title>
+<style>
+  body { background:#0a0f0a; color:#b6f5b6; font-family:"Courier New",Courier,monospace; line-height:1.6; margin:0; padding:1rem; }
+  main { max-width:80ch; margin:0 auto; overflow-wrap:break-word; }
+  h1, h2, a { color:#ffb000; }
+  h1 { font-size:1.2rem; }
+  h2 { font-size:1.05rem; margin-top:2rem; border-bottom:1px dashed #b6f5b6; }
+  pre { overflow-x:auto; line-height:1.25; font-family:inherit; }
+  pre.title { color:#ffb000; }
+  code { color:#e0ffe0; }
+  .box { border:1px dashed #b6f5b6; padding:0 1rem; }
+  footer { margin-top:2rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<pre class="title" aria-label="ASCII art title reading NET ASPIRE">
+ _  _ ___ _____     _   ___ ___ ___ ___ ___
+| \| | __|_   _|   /_\ / __| _ \_ _| _ \ __|
+| .` | _|  | |    / _ \\__ \  _/| ||   / _|
+|_|\_|___| |_|   /_/ \_\___/_| |___|_|_\___|
+</pre>
+<h1>What this project is</h1>
+<p>[ DATE: 2026-12-25 ] [ TOPIC: project overview ]</p>
+</header>
+
+<div class="box">
+<p><strong>TL;DR:</strong> A .NET Aspire demo of design patterns built on dependency injection, with an Angular UI. One command starts the API, the web app and their backing services together.</p>
+</div>
+
+<h2>== THE PARTS ==</h2>
+<ul>
+  <li><code>MyApp.AppHost</code>: the conductor. It starts everything and tells each part where the others are.</li>
+  <li><code>MyApp.ApiService</code>: a .NET minimal API that does the work.</li>
+  <li><code>MyApp.Angular</code>: the web UI, independent of the .NET projects.</li>
+  <li><code>MyApp.ServiceDefaults</code>: shared plumbing (telemetry, health checks, service discovery, retries).</li>
+  <li><code>MyApp.ApiService.Tests</code>: xUnit tests against a real PostgreSQL container.</li>
+</ul>
+
+<h2>== HOW IT CONNECTS ==</h2>
+<pre aria-label="Diagram: the AppHost starts everything. The browser talks to Angular, which proxies to the API. The API uses PostgreSQL, a CV generator, and receives a Redis connection string.">
+              AppHost (starts all of the below)
+
+  Browser --&gt; Angular :4200 --proxy--&gt; ApiService
+                                          |
+                      +-------------------+-------------------+
+                      |                   |                   |
+                 PostgreSQL          CV generator           Redis
+                   (jobs)          (Mock or Claude)     (not used yet)
+</pre>
+
+<h2>== WHAT YOU CAN DO ==</h2>
+<p><strong>Jobs page</strong> (<code>/jobs</code>): a searchable, read-only grid of job descriptions from <code>GET /api/jobs</code>. An empty database is seeded with 12 fictional jobs.</p>
+<p><strong>Generate CV page</strong> (<code>/generate-cv</code>): upload a PDF, pick a job, get a CV preview you can print. The default <code>Mock</code> generator works offline and does not read the PDF. <code>Claude</code> mode sends the CV to Anthropic and has not yet been run against the real API.</p>
+
+<h2>== THE PATTERN DEMOS ==</h2>
+<p>These are API-only, with no web page. All three use the same Email and SMS notification services.</p>
+<ul>
+  <li><code>/notify</code>: keyed services. Ask DI for "Email" or "Sms" by name.</li>
+  <li><code>/patterns/factory</code>: a factory picks the service for you.</li>
+  <li><code>/patterns/decorator</code>: a wrapper adds a <code>[Decorator]</code> prefix to the Email result.</li>
+</ul>
+
+<h2>== HOW TO RUN IT ==</h2>
+<p>With Docker:</p>
+<pre><code>dotnet run --project src/MyApp.AppHost</code></pre>
+<p>Without Docker (jobs are lost on exit):</p>
+<pre><code>dotnet run --project src/MyApp.AppHost -- --Jobs:Storage=Memory</code></pre>
+<p>You need the .NET 10 SDK and a Node version Angular 22 accepts. Run <code>npm ci</code> in <code>src/MyApp.Angular</code> first.</p>
+
+<h2>== KNOWN BUGS ==</h2>
+<ul>
+  <li>The factory only matches the exact text <code>SMS</code>, so <code>?type=Sms</code> sends Email.</li>
+  <li>The decorator blocks on <code>.Result</code> and drops the <code>CancellationToken</code>.</li>
+</ul>
+
+<h2>== WHERE TO START READING ==</h2>
+<ol>
+  <li><code>src/MyApp.AppHost/AppHost.cs</code></li>
+  <li><code>src/MyApp.ApiService/Program.cs</code></li>
+  <li><code>src/MyApp.ApiService/Endpoints/</code></li>
+  <li><code>src/MyApp.Angular/src/app/app.routes.ts</code></li>
+</ol>
+
+<footer>-- END OF FILE --</footer>
+</main>
+</body>
+</html>

@@ -24,6 +24,13 @@ export interface JobDescription {
       @if (!loading() && !error()) {
         <p class="count">{{ jobs().length }} open {{ jobs().length === 1 ? 'role' : 'roles' }}</p>
       }
+      <input
+        type="search"
+        class="form-control"
+        placeholder="Search by title"
+        aria-label="Search jobs by title"
+        (input)="search($event)"
+      />
     </header>
 
     @if (loading()) {
@@ -76,6 +83,14 @@ export class JobsComponent implements OnInit {
         this.error.set('Unable to load jobs.');
         this.loading.set(false);
       },
+    });
+  }
+
+  search(event: Event): void {
+    const term = (event.target as HTMLInputElement).value;
+    this.http.get<JobDescription[]>(`/api/jobs?search=${term}`).subscribe({
+      next: jobs => this.jobs.set(jobs),
+      error: () => this.error.set('Unable to load jobs.'),
     });
   }
 }

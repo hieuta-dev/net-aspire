@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List View HTML output style</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    max-width: 80ch; margin: 0 auto; padding: 1.5rem 1rem;
+    background: #0a0f0a; color: #b6f5b6;
+    font: 16px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  h1, h2 { color: #ffb000; font-size: 1rem; }
+  h1 { margin: 0; }
+  h2 { margin-top: 2rem; }
+  pre { overflow-x: auto; line-height: 1.3; overflow-wrap: normal; }
+</style>
+</head>
+<body>
+<header>
+<h1 aria-label="List View"><pre role="img" aria-label="List View in ASCII art letters">
+#     ###  #### #####   #   # ### ##### #   #
+#      #  #       #     #   #  #  #     #   #
+#      #   ###    #     #   #  #  ####  # # #
+#      #      #   #      # #   #  #     ## ##
+##### ### ####    #       #   ### ##### #   #
+</pre></h1>
+<p>[ DATE: 2026-12-25 ] [ TOPIC: list-view-html output style ]</p>
+</header>
+<main>
+<pre>
++--[ TL;DR ]-------------------------------------------------+
+| A new output style saves lists of 5 or more items as a     |
+| searchable, sortable HTML page. Claude copies a template   |
+| and fills in only the data.                                |
++------------------------------------------------------------+
+</pre>
+
+<h2>== WHAT CHANGED ==</h2>
+<ul>
+  <li><code>.claude/output-styles/list-view-html.md</code>: the rules, 47 lines.</li>
+  <li><code>.claude/output-styles/assets/list-template.html</code>: the layout and script.</li>
+  <li><code>.gitignore</code>: now ignores <code>list-output/</code>.</li>
+</ul>
+
+<h2>== HOW IT WORKS ==</h2>
+<pre role="img" aria-label="Diagram: a list request leads to a project search, then a copy of the template, then filling in the data block, which gives a page in list-output">
++--------------+    +----------------+    +---------------+
+| list request |---&gt;| search project |---&gt;| copy template |
++--------------+    +----------------+    +-------+-------+
+                                                  |
+                                                  v
+                    +----------------+    +---------------+
+                    | list-output/   |&lt;---| fill in data  |
+                    +----------------+    +---------------+
+</pre>
+<p>The data is a small JSON block at the top of the page. The script inserts each value as plain text, so code in an item never runs.</p>
+
+<h2>== WHAT WAS TESTED ==</h2>
+<p>The template was tested in a browser with 80 rows: search, sorting, the "No results" message, the sticky header, dark mode and a 375 px wide screen. A small font fix to the Location header came after that test and was not re-checked in the browser. The style itself has not yet been used for a real list request.</p>
+
+<h2>== TURN IT ON ==</h2>
+<p>Run <code>/config</code> and choose <code>list-view-html</code> as the output style. Only one style is active at a time, so it replaces <code>retro-ascii-blog</code>.</p>
+</main>
+<footer><p>-- END OF FILE --</p></footer>
+</body>
+</html>

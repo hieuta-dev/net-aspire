@@ -52,3 +52,6 @@ yarn-error.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Generated list pages (list-view-html output style)
+list-output/

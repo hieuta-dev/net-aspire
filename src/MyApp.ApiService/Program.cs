@@ -22,7 +22,7 @@ builder.Services.AddScoped<IDecoratedNotification>(serviceProvider =>
     new DecoratorNotificationService(
         serviceProvider.GetRequiredKeyedService<INotificationServices>("Email")));
 
-builder.Services.AddSingleton<IJobDescriptionService, InMemoryJobDescriptionService>();
+builder.AddJobs();
 
 // Claude sends the uploaded CV to Anthropic, so it is used only when asked for by name.
 if (string.Equals(builder.Configuration["Cv:Generator"], "Claude", StringComparison.OrdinalIgnoreCase))
@@ -53,6 +53,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapDefaultEndpoints();
+
+await app.InitializeJobsAsync();
 
 app.Run();
 
