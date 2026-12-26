@@ -27,3 +27,11 @@
     padding-bottom: 15rem;
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .top-bar {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+}
