@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { ChristmasService } from '../christmas.service';
 import { ThemeService } from '../theme.service';
 
 @Component({
@@ -7,6 +8,11 @@ import { ThemeService } from '../theme.service';
     <button type="button" class="theme-toggle" (click)="theme.toggle()">
       {{ theme.theme() === 'dark' ? 'Light mode' : 'Dark mode' }}
     </button>
+    @if (christmas.inSeason) {
+      <button type="button" class="theme-toggle" (click)="christmas.toggle()">
+        {{ christmas.enabled() ? 'Hide snow' : 'Let it snow' }}
+      </button>
+    }
     <a href="https://learn.microsoft.com/aspnet/core/" target="_blank" rel="noopener noreferrer">About</a>
   `,
   styles: `
@@ -33,4 +39,5 @@ import { ThemeService } from '../theme.service';
 })
 export class TopActionsComponent {
   protected readonly theme = inject(ThemeService);
+  protected readonly christmas = inject(ChristmasService);
 }

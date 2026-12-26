@@ -11,11 +11,14 @@ describe('App', () => {
   beforeEach(async () => {
     root.removeAttribute('data-bs-theme');
     localStorage.clear();
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 25) });
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
+
+  afterEach(() => vi.useRealTimers());
 
   afterAll(() => {
     root.removeAttribute('data-bs-theme');
@@ -59,6 +62,28 @@ describe('App', () => {
     await fixture.whenStable();
     expect(root.getAttribute('data-bs-theme')).toBe('dark');
     expect(button.textContent).toContain('Light mode');
+  });
+
+  it('should show the Christmas background until it is turned off', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const background = compiled.querySelector('app-christmas-background');
+    expect(background?.getAttribute('aria-hidden')).toBe('true');
+    expect(background?.classList).toContain('no-print');
+
+    const button = [...compiled.querySelectorAll('button')].find(b => b.textContent?.includes('Hide snow'))!;
+    button.click();
+    await fixture.whenStable();
+    expect(compiled.querySelector('app-christmas-background')).toBeNull();
+    expect(button.textContent).toContain('Let it snow');
+  });
+
+  it('should have no Christmas background or button out of season', async () => {
+    vi.setSystemTime(new Date(2027, 5, 1));
+    const compiled = await render();
+    expect(compiled.querySelector('app-christmas-background')).toBeNull();
+    expect(compiled.querySelector('app-top-actions')?.textContent).not.toContain('snow');
   });
 
   it.each(['/', '/counter', '/patterns/factory'])('should redirect %s to the jobs page', async url => {

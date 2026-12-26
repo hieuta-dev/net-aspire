@@ -1,3 +1,9 @@
+/* Keeps the Christmas background above the body color but behind the page. */
+:host {
+  display: block;
+  isolation: isolate;
+}
+
 .top-bar {
   display: flex;
   flex-wrap: wrap;
@@ -12,6 +18,14 @@
 
 .content {
   padding: 1.1rem 1.5rem;
+}
+
+/* Room for the string of lights, and for the landscape below the last row. */
+@media screen {
+  .content.festive {
+    padding-top: 3rem;
+    padding-bottom: 15rem;
+  }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {

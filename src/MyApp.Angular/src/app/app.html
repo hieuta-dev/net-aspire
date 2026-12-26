@@ -2,6 +2,9 @@
   <app-taskbar />
   <app-top-actions />
 </header>
-<main class="content">
+@if (christmas.enabled()) {
+  <app-christmas-background />
+}
+<main class="content" [class.festive]="christmas.enabled()">
   <router-outlet />
 </main>
