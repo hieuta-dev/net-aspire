@@ -35,6 +35,7 @@ export class ChristmasBackgroundComponent {
       size: 3 + depth * 7,
       opacity: 0.5 + depth * 0.45,
       drift: random(-60, 60),
+      rest: random(0, 100),
       duration,
       // Negative, so the sky is already full of snow on the first frame.
       delay: -random(0, duration),

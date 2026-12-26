@@ -40,7 +40,6 @@
     radial-gradient(40% 45% at 30% 45%, #2fd79a55, transparent),
     radial-gradient(35% 40% at 60% 35%, #5b7cfa50, transparent),
     radial-gradient(30% 45% at 80% 50%, #b05be845, transparent);
-  animation: aurora 18s ease-in-out infinite alternate;
 }
 
 .stars {
@@ -72,7 +71,6 @@
   stroke: #7a2d2d;
   stroke-width: 0;
   overflow: visible;
-  animation: fly 40s linear 3s infinite;
 }
 
 :host-context([data-bs-theme='dark']) .sleigh {
@@ -131,13 +129,9 @@
 
 .smoke {
   fill: var(--hill);
+  opacity: 0.5;
   transform-box: fill-box;
   transform-origin: center;
-  animation: smoke 6s ease-out infinite;
-}
-
-.late {
-  animation-delay: -3s;
 }
 
 .garland {
@@ -152,27 +146,20 @@
   stroke-width: 2;
 }
 
-.bulb {
-  animation: twinkle 2.4s ease-in-out infinite alternate;
-}
-
 .b1 {
   fill: #e5383b;
 }
 
 .b2 {
   fill: #ffc93c;
-  animation-delay: -1.2s;
 }
 
 .b3 {
   fill: #3fbf6f;
-  animation-delay: -2.4s;
 }
 
 .b4 {
   fill: #4d9de0;
-  animation-delay: -3.6s;
 }
 
 .flake {
@@ -181,10 +168,14 @@
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 3px #6f9cc099;
-  animation: fall linear infinite;
+  /* Where the flake rests when nothing moves. */
+  transform: translateY(var(--rest));
 }
 
 @keyframes fall {
+  0% {
+    transform: none;
+  }
   25% {
     transform: translate(var(--drift), 27vh);
   }
@@ -231,9 +222,41 @@
   }
 }
 
-/* Paused, the negative delays leave a still, snowy scene. */
-@media (prefers-reduced-motion: reduce) {
-  :host * {
-    animation-play-state: paused !important;
+@media screen and (prefers-reduced-motion: no-preference) {
+  .aurora {
+    animation: aurora 18s ease-in-out infinite alternate;
+  }
+
+  .sleigh {
+    animation: fly 40s linear 3s infinite;
+  }
+
+  .smoke {
+    animation: smoke 6s ease-out infinite;
+  }
+
+  .late {
+    animation-delay: -3s;
+  }
+
+  .bulb {
+    animation: twinkle 2.4s ease-in-out infinite alternate;
+  }
+
+  .b2 {
+    animation-delay: -1.2s;
+  }
+
+  .b3 {
+    animation-delay: -2.4s;
+  }
+
+  .b4 {
+    animation-delay: -3.6s;
+  }
+
+  /* The template sets each flake's duration and delay. */
+  .flake {
+    animation: fall linear infinite;
   }
 }

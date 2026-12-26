@@ -59,7 +59,7 @@ All three build on `INotificationServices`, registered twice as keyed services (
 
 ### Layout and routes
 
-`app.html` is a horizontal top bar (`.top-bar`, hidden in print by `styles.css`) above the page. The bar holds two components from `src/app/layout/`: `app-taskbar` (brand, Jobs, Generate CV) and `app-top-actions` (theme button, About link). The only pages are `/jobs` and `/generate-cv`; `/` and unknown URLs redirect to `/jobs`. A new page needs a route in `app.routes.ts` and a link in `taskbar.component.ts`.
+`app.html` is a horizontal top bar (`.top-bar`, hidden in print by `styles.css`) above the page. The bar holds two components from `src/app/layout/`: `app-taskbar` (brand, Jobs, Generate CV) and `app-top-actions` (theme button, seasonal snow button, About link). The only pages are `/jobs` and `/generate-cv`; `/` and unknown URLs redirect to `/jobs`. A new page needs a route in `app.routes.ts` and a link in `taskbar.component.ts`.
 
 ### Jobs page
 
@@ -88,7 +88,7 @@ The module is `Services/Jobs/`, with all EF Core code in `Data/`. Rules (`specs/
 
 ### Christmas background
 
-`app-christmas-background` (`src/app/layout/`) draws a decorative snowy scene behind every page with CSS and inline SVG only. `ChristmasService` holds the on/off choice, saved in `localStorage` as `christmas`; it is on by default. It shows only from December 1 to January 6 (local time, checked at app start); outside those dates the "Hide snow" button in `app-top-actions` is gone too. It is hidden in print and still under `prefers-reduced-motion`.
+`app-christmas-background` (`src/app/layout/`) draws a decorative snowy scene behind every page with CSS and inline SVG only. `ChristmasService` holds the on/off choice, saved in `localStorage` as `christmas`; it is on by default. It shows only from December 1 to January 6 (local time, checked at app start); outside those dates the "Hide snow" button in `app-top-actions` is gone too. It is hidden in print and still under `prefers-reduced-motion`. While it is on, `<main>` has the class `festive` and `styles.css` puts a nearly opaque panel behind the routed page, so do not place page text outside that panel.
 
 ### Animations
 

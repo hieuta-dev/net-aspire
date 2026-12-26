@@ -132,6 +132,16 @@ a,
   }
 }
 
+/* Keeps page text readable while the Christmas scene is behind it. */
+@media screen {
+  .content.festive > router-outlet + * {
+    display: block;
+    padding: 1.25rem;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--app-page) 90%, transparent);
+  }
+}
+
 @media print {
   :root,
   [data-bs-theme='dark'] {
