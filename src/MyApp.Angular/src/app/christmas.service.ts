@@ -4,7 +4,9 @@ const STORAGE_KEY = 'christmas';
 
 @Injectable({ providedIn: 'root' })
 export class ChristmasService {
-  readonly enabled = signal(readSaved());
+  /** Checked once, when the app starts. */
+  readonly inSeason = isChristmasSeason(new Date());
+  readonly enabled = signal(this.inSeason && readSaved());
 
   toggle(): void {
     this.enabled.update(enabled => !enabled);
@@ -15,6 +17,11 @@ export class ChristmasService {
       // Storage can be blocked; the choice then lasts until reload.
     }
   }
+}
+
+/** December 1 to January 6, in the visitor's local time. */
+function isChristmasSeason(date: Date): boolean {
+  return date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6);
 }
 
 function readSaved(): boolean {

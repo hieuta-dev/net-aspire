@@ -88,7 +88,7 @@ The module is `Services/Jobs/`, with all EF Core code in `Data/`. Rules (`specs/
 
 ### Christmas background
 
-`app-christmas-background` (`src/app/layout/`) draws a decorative snowy scene behind every page with CSS and inline SVG only. `ChristmasService` holds the on/off choice, saved in `localStorage` as `christmas`; it is on by default and has no date check. The "Hide snow" button in `app-top-actions` toggles it. It is hidden in print and still under `prefers-reduced-motion`.
+`app-christmas-background` (`src/app/layout/`) draws a decorative snowy scene behind every page with CSS and inline SVG only. `ChristmasService` holds the on/off choice, saved in `localStorage` as `christmas`; it is on by default. It shows only from December 1 to January 6 (local time, checked at app start); outside those dates the "Hide snow" button in `app-top-actions` is gone too. It is hidden in print and still under `prefers-reduced-motion`.
 
 ### Endpoint specification
 
