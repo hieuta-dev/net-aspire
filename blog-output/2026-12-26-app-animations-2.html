@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App animations</title>
+<style>
+body { margin: 0; padding: 1.5rem 1rem; background: #0a0f0a; color: #b6f5b6; font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.6; }
+main { max-width: 80ch; margin: 0 auto; overflow-wrap: anywhere; }
+h1, h2, a { color: #ffb000; }
+h1 { margin: 0; font-size: 1rem; }
+h2 { margin-top: 2rem; font-size: 1.1rem; }
+pre { overflow-x: auto; line-height: 1.25; }
+li { margin-bottom: 0.4rem; }
+code { color: #ffffff; }
+footer { margin-top: 2.5rem; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<pre role="img" aria-label="ASCII art title: MOTION">
+ #   #   ###   #####  #####   ###   #   #
+ ## ##  #   #    #      #    #   #  ##  #
+ # # #  #   #    #      #    #   #  # # #
+ #   #  #   #    #      #    #   #  #  ##
+ #   #   ###     #    #####   ###   #   #
+</pre>
+<h1>Animations for MyApp, on feature/agents</h1>
+<p>[ DATE: 2026-12-26 ] [ TOPIC: ANGULAR UI ]</p>
+</header>
+
+<pre role="group" aria-label="Summary box">
++--------------------------------------------------------------+
+| TL;DR                                                        |
+| This branch now sits on feature/agents, and the animations   |
+| are redone for its new layout. They are still plain CSS,     |
+| and off for printing and reduced-motion users.               |
++--------------------------------------------------------------+
+</pre>
+
+<h2>== WHAT CHANGED WITH THE NEW BASE ==</h2>
+<ul>
+<li>The branch was fast-forwarded by two commits to <code>5eb165b</code>. There were no conflicts.</li>
+<li>That base removed the Home, Counter, Weather, Notification, Decorator and Factory pages, so their animations are gone too.</li>
+</ul>
+
+<h2>== WHAT MOVES ==</h2>
+<ul>
+<li><strong>Both pages:</strong> fade in and slide up 8px when you open them (0.25s).</li>
+<li><strong>Jobs:</strong> tiles appear one after another, 40ms apart. Tiles that a search brings back do the same.</li>
+<li><strong>Generate CV:</strong> the button pulses while working, then the CV preview or error message slides in.</li>
+<li><strong>Top bar and theme switch:</strong> link highlights fade, and so do the page, bar and tile backgrounds. Text colors still switch at once.</li>
+<li><strong>Buttons:</strong> main buttons shrink slightly when pressed.</li>
+</ul>
+
+<h2>== HOW IT WORKS ==</h2>
+<pre role="img" aria-label="Diagram: if the page is on screen and motion is allowed, the shared keyframes run. Otherwise the page stays still.">
+ on screen AND motion allowed?
+        |
+        +-- yes --> app-enter   pages, tiles, results
+        |           app-pulse   busy button
+        |
+        +-- no ---> no animation, same content
+</pre>
+<p>The shared keyframes are in <code>src/MyApp.Angular/src/styles.css</code>, and <code>CLAUDE.md</code> describes the convention.</p>
+
+<h2>== WHAT WAS CHECKED ==</h2>
+<ul>
+<li>The Angular build succeeds and all 29 tests pass. Three are new and cover the search fix; none cover the animations.</li>
+<li>In the running app, the page, tile, busy button and CV preview animations and the theme fade all ran, with no console errors.</li>
+<li>Not seen running: the error message, link highlight, button press and tiles returning after a search. Reduced motion and printing were not tested.</li>
+<li>Docker was not running, so the app was tested with <code>Jobs:Storage=Memory</code>. PostgreSQL and the .NET tests were not run.</li>
+</ul>
+
+<h2>== GOOD TO KNOW ==</h2>
+<ul>
+<li>The initial bundle is 500.29 kB, 286 bytes over the 500 kB warning limit. The new CSS probably tipped it over. It is only a warning; the build fails at 1 MB.</li>
+<li>The Jobs search was fixed in the same change. It now encodes the typed text, clears the error after a later search succeeds, and cancels the previous request.</li>
+</ul>
+
+<footer>-- END OF FILE --</footer>
+</main>
+</body>
+</html>

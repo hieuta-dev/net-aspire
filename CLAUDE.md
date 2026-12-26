@@ -86,6 +86,10 @@ The module is `Services/Jobs/`, with all EF Core code in `Data/`. Rules (`specs/
 
 `ThemeService` sets `data-bs-theme` on `<html>` and saves the choice in `localStorage`; light is the default. `index.html` applies a saved dark theme before first paint. Colors are the `--app-*` variables in `styles.css`; use them instead of fixed colors.
 
+### Animations
+
+Animations are plain CSS, with no animation library. Shared keyframes (`app-enter`, `app-pulse`) are in `styles.css`. Put every animation or transition inside `@media screen and (prefers-reduced-motion: no-preference)`, so printing and reduced motion stay still.
+
 ### Endpoint specification
 
 | Endpoint | Query | Success body |

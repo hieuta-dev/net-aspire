@@ -62,6 +62,7 @@ const MESSAGE_STATUSES = [400, 404, 422, 502];
 
           <button
             class="btn btn-primary"
+            [class.busy]="generating()"
             type="submit"
             [disabled]="!file() || !jobId() || generating()"
           >
