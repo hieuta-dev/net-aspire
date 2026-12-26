@@ -1,9 +1,7 @@
-/* Fits the panel from styles.css to the CV preview, so the scene shows beside it. */
-:host-context(.festive) {
-  max-width: 54.5rem;
+.controls {
+  margin-bottom: 1.5rem;
 }
 
 form {
   max-width: 32rem;
-  margin-bottom: 1.5rem;
 }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow background fix</title>
+<style>
+body { margin: 0; padding: 1.5rem 1rem; background: #0a0f0a; color: #b6f5b6; font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.6; }
+main { max-width: 80ch; margin: 0 auto; overflow-wrap: anywhere; }
+h1, h2, a { color: #ffb000; }
+h1 { margin: 0; font-size: 1rem; }
+h2 { margin-top: 2rem; font-size: 1.1rem; }
+pre { overflow-x: auto; line-height: 1.25; }
+li { margin-bottom: 0.4rem; }
+footer { margin-top: 2.5rem; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<pre role="img" aria-label="ASCII art title: SNOW">
+  ####  #   #   ###   #   #
+ #      ##  #  #   #  #   #
+  ###   # # #  #   #  # # #
+     #  #  ##  #   #  ## ##
+ ####   #   #   ###   #   #
+</pre>
+<h1>The panel that covered the snow</h1>
+<p>[ DATE: 2026-12-26 ] [ TOPIC: ANGULAR UI ]</p>
+</header>
+
+<pre role="group" aria-label="Summary box">
++--------------------------------------------------------------+
+| TL;DR                                                        |
+| One big, nearly opaque panel sat behind the whole page and   |
+| hid the snow. It is gone. Only text that is not on a card    |
+| now gets a small solid panel.                                |
++--------------------------------------------------------------+
+</pre>
+
+<h2>== WHAT WAS WRONG ==</h2>
+<p>A rule in <code>styles.css</code> put a 90% opaque box behind each page to keep its text readable. It also covered most of the scene, and the sleigh showed through it as a faint ghost.</p>
+
+<pre role="img" aria-label="Diagram: before, one panel covers the scene. After, the scene shows between a small header panel and the job cards.">
+ BEFORE                      AFTER
+ +----------------------+    +----------------------+
+ | * +--------------+ * |    | * +------+  *    *   |
+ |   | Jobs         |   |    |   | Jobs |    *      |
+ |   | [card][card] |   |    | * +------+ *      *  |
+ | * | [card][card] | * |    |   [card] * [card]    |
+ |   +--------------+   |    | * [card]   [card] *  |
+ +----------------------+    +----------------------+
+   panel hides the snow        snow shows in the gaps
+</pre>
+
+<h2>== WHAT CHANGED ==</h2>
+<ul>
+<li><code>styles.css</code>: the full-page panel is replaced by a small <code>scene-panel</code> class. It is solid, and works only while the snow is on.</li>
+<li>Jobs: the title and search box use it, and so do the loading, error and empty messages.</li>
+<li>Generate CV: the form and the "Tailored for" bar use it.</li>
+<li><code>CLAUDE.md</code>: the rule for page text now describes <code>scene-panel</code>.</li>
+</ul>
+
+<h2>== CHECKS ==</h2>
+<ul>
+<li>The build passes. It warns that the initial bundle is 10.75 kB over its 500 kB budget.</li>
+<li>All 38 Angular tests pass.</li>
+<li>Checked in the browser: Jobs in light mode at desktop and phone width, Generate CV in dark mode, and Jobs with the snow hidden.</li>
+<li>The CV result was checked with sample data placed in the page, not with a real upload.</li>
+</ul>
+
+<h2>== GOOD TO KNOW ==</h2>
+<p>While the snow is on, the search box is narrower on wide screens, so more of the sky shows. With the snow hidden, it is full width as before.</p>
+
+<footer>-- END OF FILE --</footer>
+</main>
+</body>
+</html>

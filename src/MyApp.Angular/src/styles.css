@@ -132,13 +132,13 @@ a,
   }
 }
 
-/* Keeps page text readable while the Christmas scene is behind it. */
+/* Keeps text outside cards readable over the Christmas scene, without covering the scene. */
 @media screen {
-  .content.festive > router-outlet + * {
-    display: block;
+  .content.festive .scene-panel {
+    max-width: 34.5rem;
     padding: 1.25rem;
     border-radius: 16px;
-    background: color-mix(in srgb, var(--app-page) 90%, transparent);
+    background: var(--app-page);
   }
 }
 

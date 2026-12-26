@@ -20,7 +20,7 @@ export interface JobDescription {
   imports: [DatePipe],
   styleUrl: './jobs.component.css',
   template: `
-    <header>
+    <header class="scene-panel">
       <h1>Jobs</h1>
       @if (!loading() && !error()) {
         <p class="count">{{ jobs().length }} open {{ jobs().length === 1 ? 'role' : 'roles' }}</p>
@@ -35,11 +35,11 @@ export interface JobDescription {
     </header>
 
     @if (loading()) {
-      <p><em>Loading...</em></p>
+      <p class="scene-panel"><em>Loading...</em></p>
     } @else if (error()) {
-      <p role="alert" class="text-danger">{{ error() }}</p>
+      <p role="alert" class="scene-panel text-danger">{{ error() }}</p>
     } @else if (jobs().length === 0) {
-      <p>No open roles right now.</p>
+      <p class="scene-panel">No open roles right now.</p>
     } @else {
       <div class="grid-container">
         <ul class="grid">

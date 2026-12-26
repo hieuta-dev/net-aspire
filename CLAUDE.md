@@ -88,7 +88,7 @@ The module is `Services/Jobs/`, with all EF Core code in `Data/`. Rules (`specs/
 
 ### Christmas background
 
-`app-christmas-background` (`src/app/layout/`) draws a decorative snowy scene behind every page with CSS and inline SVG only. `ChristmasService` holds the on/off choice, saved in `localStorage` as `christmas`; it is on by default. It shows only from December 1 to January 6 (local time, checked at app start); outside those dates the "Hide snow" button in `app-top-actions` is gone too. It is hidden in print and still under `prefers-reduced-motion`. While it is on, `<main>` has the class `festive` and `styles.css` puts a nearly opaque panel behind the routed page, so do not place page text outside that panel.
+`app-christmas-background` (`src/app/layout/`) draws a decorative snowy scene behind every page with CSS and inline SVG only. `ChristmasService` holds the on/off choice, saved in `localStorage` as `christmas`; it is on by default. It shows only from December 1 to January 6 (local time, checked at app start); outside those dates the "Hide snow" button in `app-top-actions` is gone too. It is hidden in print and still under `prefers-reduced-motion`. While it is on, `<main>` has the class `festive` and the scene shows between the page content. Text that is not on a card needs the class `scene-panel` (`styles.css`), which gives it a solid background only while the scene is on. Do not put a background behind the whole page: it hides the scene.
 
 ### Animations
 

@@ -10,7 +10,7 @@ import { GeneratedCv } from './cv.models';
     @let data = cv();
     @let content = data.cv;
 
-    <div class="actions no-print">
+    <div class="actions scene-panel no-print">
       <p>Tailored for {{ data.jobTitle }} at {{ data.company }}</p>
       <button type="button" class="btn btn-primary" (click)="print()">Print / Save as PDF</button>
     </div>

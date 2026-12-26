@@ -15,7 +15,7 @@ const MESSAGE_STATUSES = [400, 404, 422, 502];
   imports: [CvPreviewComponent],
   styleUrl: './generate-cv.component.css',
   template: `
-    <div class="no-print">
+    <div class="controls scene-panel no-print">
       <h1>Generate CV</h1>
 
       @if (loadingJobs()) {
