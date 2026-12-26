@@ -54,6 +54,12 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     nav a:hover {
       background: var(--app-top-bar-active);
     }
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      nav a {
+        transition: background-color 0.2s ease;
+      }
+    }
   `,
 })
 export class TaskbarComponent {}

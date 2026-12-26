@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 
 export interface JobDescription {
   id: number;
@@ -43,7 +44,7 @@ export interface JobDescription {
       <div class="grid-container">
         <ul class="grid">
           @for (job of jobs(); track job.id) {
-            <li>
+            <li [style.--i]="$index % 12">
               <article>
                 <h2>{{ job.title }}</h2>
                 <p class="muted">{{ job.company }} · {{ job.location }}</p>
@@ -73,24 +74,30 @@ export class JobsComponent implements OnInit {
   readonly loading = signal(true);
   readonly error = signal('');
 
+  private request?: Subscription;
+
   ngOnInit(): void {
-    this.http.get<JobDescription[]>('/api/jobs').subscribe({
+    this.load();
+  }
+
+  search(event: Event): void {
+    this.load({ search: (event.target as HTMLInputElement).value });
+  }
+
+  // HttpClient encodes the params, so a term may contain characters such as & and #.
+  private load(params: { search?: string } = {}): void {
+    // Drop the previous request, so a late response cannot replace a newer one.
+    this.request?.unsubscribe();
+    this.request = this.http.get<JobDescription[]>('/api/jobs', { params }).subscribe({
       next: jobs => {
         this.jobs.set(jobs);
+        this.error.set('');
         this.loading.set(false);
       },
       error: () => {
         this.error.set('Unable to load jobs.');
         this.loading.set(false);
       },
-    });
-  }
-
-  search(event: Event): void {
-    const term = (event.target as HTMLInputElement).value;
-    this.http.get<JobDescription[]>(`/api/jobs?search=${term}`).subscribe({
-      next: jobs => this.jobs.set(jobs),
-      error: () => this.error.set('Unable to load jobs.'),
     });
   }
 }
