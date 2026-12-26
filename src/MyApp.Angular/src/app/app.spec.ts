@@ -61,6 +61,21 @@ describe('App', () => {
     expect(button.textContent).toContain('Light mode');
   });
 
+  it('should show the Christmas background until it is turned off', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const background = compiled.querySelector('app-christmas-background');
+    expect(background?.getAttribute('aria-hidden')).toBe('true');
+    expect(background?.classList).toContain('no-print');
+
+    const button = [...compiled.querySelectorAll('button')].find(b => b.textContent?.includes('Hide snow'))!;
+    button.click();
+    await fixture.whenStable();
+    expect(compiled.querySelector('app-christmas-background')).toBeNull();
+    expect(button.textContent).toContain('Let it snow');
+  });
+
   it.each(['/', '/counter', '/patterns/factory'])('should redirect %s to the jobs page', async url => {
     const router = TestBed.inject(Router);
     await router.navigateByUrl(url);

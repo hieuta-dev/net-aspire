@@ -1,0 +1,239 @@
+:host {
+  --sky: linear-gradient(#bcd7ea, #e4eef4 60%, #f7efe6);
+  --hill: #ffffff;
+  --hill-far: #dbe8f1;
+  --pine: #2f6b4f;
+  --wood: #8a5a3c;
+  --night: 0;
+  display: block;
+  position: relative;
+  z-index: -1;
+  pointer-events: none;
+}
+
+:host-context([data-bs-theme='dark']) {
+  --sky: linear-gradient(#080d1f, #14213f 60%, #26365a);
+  --hill: #b9c9de;
+  --hill-far: #51658a;
+  --pine: #16402f;
+  --wood: #4a2f22;
+  --night: 1;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.aurora,
+.stars,
+.moon {
+  position: absolute;
+  opacity: var(--night);
+}
+
+.aurora {
+  inset: -10% -20% 45%;
+  background:
+    radial-gradient(40% 45% at 30% 45%, #2fd79a55, transparent),
+    radial-gradient(35% 40% at 60% 35%, #5b7cfa50, transparent),
+    radial-gradient(30% 45% at 80% 50%, #b05be845, transparent);
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+
+.stars {
+  inset: 0 0 35%;
+  background:
+    radial-gradient(1.5px 1.5px at 30px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 90px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 190px 20px, #ffe9b8, transparent),
+    radial-gradient(1px 1px at 240px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 70px 170px, #cfe0ff, transparent);
+  background-size: 270px 200px;
+}
+
+.moon {
+  top: 7rem;
+  right: 9%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #fdf3d3;
+  box-shadow: 0 0 50px 12px #fdf3d355;
+}
+
+.sleigh {
+  position: absolute;
+  top: 20%;
+  left: -240px;
+  fill: #7a2d2d;
+  stroke: #7a2d2d;
+  stroke-width: 0;
+  overflow: visible;
+  animation: fly 40s linear 3s infinite;
+}
+
+:host-context([data-bs-theme='dark']) .sleigh {
+  fill: #e9d9b0;
+  stroke: #e9d9b0;
+}
+
+.line,
+.rein {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rein {
+  stroke-width: 1;
+}
+
+.nose {
+  fill: #ff3b30;
+}
+
+.land {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 260px;
+}
+
+.hill,
+.cap {
+  fill: var(--hill);
+}
+
+.far {
+  fill: var(--hill-far);
+}
+
+.pine {
+  fill: var(--pine);
+}
+
+.trunk,
+.wall {
+  fill: var(--wood);
+}
+
+.door {
+  fill: #a83232;
+}
+
+.window,
+.star {
+  fill: #ffd65c;
+}
+
+.smoke {
+  fill: var(--hill);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smoke 6s ease-out infinite;
+}
+
+.late {
+  animation-delay: -3s;
+}
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--pine);
+  stroke-width: 2;
+}
+
+.bulb {
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.b1 {
+  fill: #e5383b;
+}
+
+.b2 {
+  fill: #ffc93c;
+  animation-delay: -1.2s;
+}
+
+.b3 {
+  fill: #3fbf6f;
+  animation-delay: -2.4s;
+}
+
+.b4 {
+  fill: #4d9de0;
+  animation-delay: -3.6s;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px #6f9cc099;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  25% {
+    transform: translate(var(--drift), 27vh);
+  }
+  50% {
+    transform: translate(0, 54vh);
+  }
+  75% {
+    transform: translate(var(--drift), 81vh);
+  }
+  100% {
+    transform: translate(0, 108vh);
+  }
+}
+
+@keyframes fly {
+  30% {
+    transform: translate(calc(50vw + 120px), -50px) rotate(-3deg);
+  }
+  60%,
+  100% {
+    transform: translate(calc(100vw + 260px), 10px);
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes aurora {
+  to {
+    transform: translateX(12%) scaleY(1.2);
+  }
+}
+
+@keyframes smoke {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: translate(24px, -60px) scale(2.4);
+  }
+}
+
+/* Paused, the negative delays leave a still, snowy scene. */
+@media (prefers-reduced-motion: reduce) {
+  :host * {
+    animation-play-state: paused !important;
+  }
+}

@@ -86,6 +86,10 @@ The module is `Services/Jobs/`, with all EF Core code in `Data/`. Rules (`specs/
 
 `ThemeService` sets `data-bs-theme` on `<html>` and saves the choice in `localStorage`; light is the default. `index.html` applies a saved dark theme before first paint. Colors are the `--app-*` variables in `styles.css`; use them instead of fixed colors.
 
+### Christmas background
+
+`app-christmas-background` (`src/app/layout/`) draws a decorative snowy scene behind every page with CSS and inline SVG only. `ChristmasService` holds the on/off choice, saved in `localStorage` as `christmas`; it is on by default and has no date check. The "Hide snow" button in `app-top-actions` toggles it. It is hidden in print and still under `prefers-reduced-motion`.
+
 ### Endpoint specification
 
 | Endpoint | Query | Success body |
